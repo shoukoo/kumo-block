@@ -1,5 +1,7 @@
 const activeEl = document.getElementById("active");
-const minutesEl = document.getElementById("minutes");
+const startEl = document.getElementById("start");
+const presetEls = document.querySelectorAll("[data-min]");
+let selectedMinutes = 0;
 const settingsEl = document.getElementById("settings");
 const sitesEl = document.getElementById("sites");
 const statusEl = document.getElementById("status");
@@ -64,12 +66,14 @@ async function saveSettings() {
 
 // --- Wiring ---
 
-document.querySelectorAll("[data-min]").forEach((btn) => {
-  btn.addEventListener("click", () => startLockdown(Number(btn.dataset.min)));
+presetEls.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    selectedMinutes = Number(btn.dataset.min);
+    presetEls.forEach((b) => b.classList.toggle("selected", b === btn));
+    startEl.disabled = false;
+  });
 });
-document.getElementById("start").addEventListener("click", () => {
-  startLockdown(Number(minutesEl.value));
-});
+startEl.addEventListener("click", () => startLockdown(selectedMinutes));
 settingsEl.addEventListener("input", saveSettings);
 
 restoreSettings();

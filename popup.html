@@ -7,7 +7,8 @@
     h1 { font-size: 1rem; margin: 0 0 0.5rem; }
     .presets { display: flex; gap: 0.25rem; margin-bottom: 0.5rem; }
     .presets button { flex: 1; }
-    #minutes { width: 4rem; }
+    .presets button.selected { background: #89b4fa; color: #1e1e2e; font-weight: 600; }
+    #start { width: 100%; }
     #active { color: #c00; font-weight: 600; }
     details { margin-top: 0.75rem; border-top: 1px solid #ccc; padding-top: 0.5rem; }
     summary { cursor: pointer; font-weight: 600; }
@@ -28,8 +29,7 @@
     <button data-min="60">1h</button>
     <button data-min="120">2h</button>
   </div>
-  <input id="minutes" type="number" min="1" value="45"> min
-  <button id="start">Start</button>
+  <button id="start" disabled>Start</button>
 
   <p id="active" hidden></p>
 
