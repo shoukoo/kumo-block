@@ -8,39 +8,50 @@
     .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; margin-bottom: 0.5rem; }
     .presets button.selected { background: #89b4fa; color: #1e1e2e; font-weight: 600; }
     #start { width: 100%; }
-    #active { color: #c00; font-weight: 600; }
+    /* Both views share one grid cell, so the popup keeps the unlocked view's height when locked. */
+    .stack { display: grid; }
+    .stack > * { grid-area: 1 / 1; }
+    #locked { display: grid; place-items: center; text-align: center; color: #c00; }
+    #countdown { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    body.locked #unlocked, body:not(.locked) #locked { visibility: hidden; }
     fieldset { border: none; padding: 0; margin: 0; }
     label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
     textarea { width: 100%; box-sizing: border-box; height: 7rem; font-family: monospace; }
     small { color: #666; font-weight: normal; }
     #status { display: block; margin: 0.25rem 0 0.75rem; min-height: 1em; }
-    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
   <h1>☁️ Kumo lockdown</h1>
 
-  <fieldset id="settings">
-    <label for="sites">Sites to block <small>(one per line)</small></label>
-    <textarea id="sites" placeholder="x.com"></textarea>
-  </fieldset>
-  <small id="status"></small>
+  <div class="stack">
+    <div id="unlocked">
+      <fieldset id="settings">
+        <label for="sites">Sites to block <small>(one per line)</small></label>
+        <textarea id="sites" placeholder="x.com"></textarea>
+      </fieldset>
+      <small id="status"></small>
 
-  <div id="controls">
-    <div class="presets">
-      <button data-min="1">1m</button>
-      <button data-min="15">15m</button>
-      <button data-min="30">30m</button>
-      <button data-min="60">1h</button>
-      <button data-min="120">2h</button>
-      <button data-min="180">3h</button>
-      <button data-min="300">5h</button>
-      <button data-min="480">8h</button>
+      <div class="presets">
+        <button data-min="1">1m</button>
+        <button data-min="15">15m</button>
+        <button data-min="30">30m</button>
+        <button data-min="60">1h</button>
+        <button data-min="120">2h</button>
+        <button data-min="180">3h</button>
+        <button data-min="300">5h</button>
+        <button data-min="480">8h</button>
+      </div>
+      <button id="start" disabled>Lock down</button>
     </div>
-    <button id="start" disabled>Lock down</button>
-  </div>
 
-  <p id="active" hidden></p>
+    <div id="locked">
+      <div>
+        <div>Locked for</div>
+        <div id="countdown"></div>
+      </div>
+    </div>
+  </div>
 
   <script src="common.js"></script>
   <script src="popup.js"></script>
