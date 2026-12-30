@@ -26,17 +26,19 @@
   </fieldset>
   <small id="status"></small>
 
-  <div class="presets">
-    <button data-min="1">1m</button>
-    <button data-min="15">15m</button>
-    <button data-min="30">30m</button>
-    <button data-min="60">1h</button>
-    <button data-min="120">2h</button>
-    <button data-min="180">3h</button>
-    <button data-min="300">5h</button>
-    <button data-min="480">8h</button>
+  <div id="controls">
+    <div class="presets">
+      <button data-min="1">1m</button>
+      <button data-min="15">15m</button>
+      <button data-min="30">30m</button>
+      <button data-min="60">1h</button>
+      <button data-min="120">2h</button>
+      <button data-min="180">3h</button>
+      <button data-min="300">5h</button>
+      <button data-min="480">8h</button>
+    </div>
+    <button id="start" disabled>Lock down</button>
   </div>
-  <button id="start" disabled>Start</button>
 
   <p id="active" hidden></p>
 

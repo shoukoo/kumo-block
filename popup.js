@@ -1,4 +1,5 @@
 const activeEl = document.getElementById("active");
+const controlsEl = document.getElementById("controls");
 const startEl = document.getElementById("start");
 const presetEls = document.querySelectorAll("[data-min]");
 let selectedMinutes = 0;
@@ -22,6 +23,7 @@ async function renderLockdown() {
   const locked = remaining > 0;
 
   activeEl.hidden = !locked;
+  controlsEl.hidden = locked;
   if (locked) activeEl.textContent = `Locked for ${formatRemaining(remaining)}`;
 
   // Editing the block list mid-lockdown would defeat the lockdown.
