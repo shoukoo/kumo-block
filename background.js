@@ -7,14 +7,31 @@ function isBlockedSite({ sites }, url) {
   return sites.some((site) => host === site || host.endsWith("." + site));
 }
 
-browser.tabs.onUpdated.addListener(async (tabId, changeInfo) => {
-  if (!changeInfo.url) return;
-
-  const settings = await loadSettings();
-  if (!isLockedDown(settings) || !isBlockedSite(settings, changeInfo.url)) return;
+function blockTab(settings, tab) {
+  if (!tab.url || !isLockedDown(settings) || !isBlockedSite(settings, tab.url)) return;
 
   const blockedPage = browser.runtime.getURL("blocked.html");
-  browser.tabs.update(tabId, {
-    url: `${blockedPage}?url=${encodeURIComponent(changeInfo.url)}`,
+  browser.tabs.update(tab.id, {
+    url: `${blockedPage}?url=${encodeURIComponent(tab.url)}`,
   });
+}
+
+async function blockAllTabs() {
+  const settings = await loadSettings();
+  const tabs = await browser.tabs.query({});
+  tabs.forEach((tab) => blockTab(settings, tab));
+}
+
+// A new URL, or a reload (status "loading" with the same URL).
+browser.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
+  if (!changeInfo.url && changeInfo.status !== "loading") return;
+  blockTab(await loadSettings(), tab);
 });
+
+// A lockdown just started: catch tabs that were already open.
+browser.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.lockdownUntil) blockAllTabs();
+});
+
+// Browser restarted mid-lockdown.
+blockAllTabs();
