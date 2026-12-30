@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Kumo",
+  "version": "0.1.0",
+  "description": "Block distracting sites for a period of time.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "kumo@local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": ["tabs", "storage"],
+  "background": {
+    "scripts": ["background.js"]
+  }
+}
