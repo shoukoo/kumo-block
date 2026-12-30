@@ -5,8 +5,7 @@
   <style>
     body { font-family: system-ui, sans-serif; width: 300px; margin: 0.75rem; }
     h1 { font-size: 1rem; margin: 0 0 0.5rem; }
-    .presets { display: flex; gap: 0.25rem; margin-bottom: 0.5rem; }
-    .presets button { flex: 1; }
+    .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; margin-bottom: 0.5rem; }
     .presets button.selected { background: #89b4fa; color: #1e1e2e; font-weight: 600; }
     #start { width: 100%; }
     #active { color: #c00; font-weight: 600; }
@@ -24,10 +23,14 @@
   <h1>☁️ Kumo lockdown</h1>
 
   <div class="presets">
+    <button data-min="1">1m</button>
     <button data-min="15">15m</button>
     <button data-min="30">30m</button>
     <button data-min="60">1h</button>
     <button data-min="120">2h</button>
+    <button data-min="180">3h</button>
+    <button data-min="300">5h</button>
+    <button data-min="480">8h</button>
   </div>
   <button id="start" disabled>Start</button>
 
