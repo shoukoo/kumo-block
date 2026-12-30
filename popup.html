@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: system-ui, sans-serif; width: 220px; margin: 0.75rem; }
+    h1 { font-size: 1rem; margin: 0 0 0.5rem; }
+    .presets { display: flex; gap: 0.25rem; margin-bottom: 0.5rem; }
+    .presets button { flex: 1; }
+    input { width: 4rem; }
+    #active { color: #c00; font-weight: 600; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <h1>☁️ Kumo lockdown</h1>
+
+  <div id="setup">
+    <div class="presets">
+      <button data-min="15">15m</button>
+      <button data-min="30">30m</button>
+      <button data-min="60">1h</button>
+      <button data-min="120">2h</button>
+    </div>
+    <input id="minutes" type="number" min="1" value="45"> min
+    <button id="start">Start</button>
+  </div>
+
+  <p id="active" hidden></p>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
