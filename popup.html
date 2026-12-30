@@ -9,18 +9,22 @@
     .presets button.selected { background: #89b4fa; color: #1e1e2e; font-weight: 600; }
     #start { width: 100%; }
     #active { color: #c00; font-weight: 600; }
-    details { margin-top: 0.75rem; border-top: 1px solid #ccc; padding-top: 0.5rem; }
-    summary { cursor: pointer; font-weight: 600; }
     fieldset { border: none; padding: 0; margin: 0; }
-    label { display: block; font-weight: 600; margin-top: 0.75rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
     textarea { width: 100%; box-sizing: border-box; height: 7rem; font-family: monospace; }
     small { color: #666; font-weight: normal; }
-    #status { display: block; margin-top: 0.5rem; min-height: 1em; }
+    #status { display: block; margin: 0.25rem 0 0.75rem; min-height: 1em; }
     [hidden] { display: none !important; }
   </style>
 </head>
 <body>
   <h1>☁️ Kumo lockdown</h1>
+
+  <fieldset id="settings">
+    <label for="sites">Sites to block <small>(one per line)</small></label>
+    <textarea id="sites" placeholder="x.com"></textarea>
+  </fieldset>
+  <small id="status"></small>
 
   <div class="presets">
     <button data-min="1">1m</button>
@@ -35,15 +39,6 @@
   <button id="start" disabled>Start</button>
 
   <p id="active" hidden></p>
-
-  <details>
-    <summary>Settings</summary>
-    <fieldset id="settings">
-      <label for="sites">Sites to block <small>(one per line)</small></label>
-      <textarea id="sites" placeholder="x.com"></textarea>
-    </fieldset>
-    <small id="status"></small>
-  </details>
 
   <script src="common.js"></script>
   <script src="popup.js"></script>
