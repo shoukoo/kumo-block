@@ -3,30 +3,52 @@
 <head>
   <meta charset="utf-8">
   <style>
-    body { font-family: system-ui, sans-serif; width: 220px; margin: 0.75rem; }
+    body { font-family: system-ui, sans-serif; width: 300px; margin: 0.75rem; }
     h1 { font-size: 1rem; margin: 0 0 0.5rem; }
     .presets { display: flex; gap: 0.25rem; margin-bottom: 0.5rem; }
     .presets button { flex: 1; }
-    input { width: 4rem; }
+    #minutes { width: 4rem; }
     #active { color: #c00; font-weight: 600; }
+    details { margin-top: 0.75rem; border-top: 1px solid #ccc; padding-top: 0.5rem; }
+    summary { cursor: pointer; font-weight: 600; }
+    fieldset { border: none; padding: 0; margin: 0; }
+    label { display: block; font-weight: 600; margin-top: 0.75rem; }
+    textarea { width: 100%; box-sizing: border-box; height: 5rem; font-family: monospace; }
+    .days label { display: inline-block; font-weight: normal; margin: 0 0.4rem 0 0; }
+    small { color: #666; font-weight: normal; }
+    #status { display: block; margin-top: 0.5rem; min-height: 1em; }
+    .error { color: #c00; }
     [hidden] { display: none !important; }
   </style>
 </head>
 <body>
   <h1>☁️ Kumo lockdown</h1>
 
-  <div id="setup">
-    <div class="presets">
-      <button data-min="15">15m</button>
-      <button data-min="30">30m</button>
-      <button data-min="60">1h</button>
-      <button data-min="120">2h</button>
-    </div>
-    <input id="minutes" type="number" min="1" value="45"> min
-    <button id="start">Start</button>
+  <div class="presets">
+    <button data-min="15">15m</button>
+    <button data-min="30">30m</button>
+    <button data-min="60">1h</button>
+    <button data-min="120">2h</button>
   </div>
+  <input id="minutes" type="number" min="1" value="45"> min
+  <button id="start">Start</button>
 
   <p id="active" hidden></p>
+
+  <details>
+    <summary>Settings</summary>
+    <fieldset id="settings">
+      <label for="sites">Sites to block <small>(one per line)</small></label>
+      <textarea id="sites" placeholder="x.com"></textarea>
+
+      <label>Days</label>
+      <div class="days" id="days"></div>
+
+      <label for="periods">Time periods <small>(HH:MM-HH:MM per line)</small></label>
+      <textarea id="periods" placeholder="09:00-17:00"></textarea>
+    </fieldset>
+    <small id="status"></small>
+  </details>
 
   <script src="common.js"></script>
   <script src="popup.js"></script>
