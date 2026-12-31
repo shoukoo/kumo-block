@@ -46,4 +46,13 @@ npm run publish
 - Add the icon (`store/kumo-block-128.png`), a description and screenshots in the Developer Hub.
 - For updates, bump `version` in `manifest.json` and run `npm run publish` again.
 
+### All in one
+
+```sh
+npm run release            # release the current version
+npm run release -- 0.2.0   # bump to 0.2.0 first
+```
+
+This checks that `.env` exists and the working tree is clean, optionally bumps and commits the version, then lints, builds and publishes, and tags `v<version>`.
+
 Bump `version` in `manifest.json` before each new build you install or sign.

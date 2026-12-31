@@ -7,7 +7,8 @@
     "lint": "web-ext lint",
     "build": "web-ext build --overwrite-dest --filename kumo-block-{version}.xpi",
     "sign": "set -a && . ./.env && set +a && web-ext sign --channel=unlisted",
-    "publish": "set -a && . ./.env && set +a && web-ext sign --channel=listed --amo-metadata=store/amo-metadata.json --approval-timeout=0"
+    "publish": "set -a && . ./.env && set +a && web-ext sign --channel=listed --amo-metadata=store/amo-metadata.json --approval-timeout=0",
+    "release": "scripts/release.sh"
   },
   "webExt": {
     "artifactsDir": "dist",
@@ -18,7 +19,8 @@
       "dist",
       "store",
       ".env",
-      ".env.example"
+      ".env.example",
+      "scripts"
     ]
   },
   "devDependencies": {
