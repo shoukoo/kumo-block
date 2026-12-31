@@ -10,7 +10,7 @@
   },
   "webExt": {
     "artifactsDir": "dist",
-    "ignoreFiles": ["package.json", "package-lock.json", "README.md", "dist"]
+    "ignoreFiles": ["package.json", "package-lock.json", "README.md", "dist", "store"]
   },
   "devDependencies": {
     "web-ext": "^8.0.0"
