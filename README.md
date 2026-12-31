@@ -29,10 +29,21 @@ This turns signature checks off for **all** add-ons, not only Kumo Block.
 ### Firefox or Zen: signed (unlisted on AMO)
 
 1. Create API keys at https://addons.mozilla.org/developers/addon/api/key/
-2. Run:
-   ```sh
-   WEB_EXT_API_KEY=... WEB_EXT_API_SECRET=... npm run sign
-   ```
-3. Install the signed `.xpi` from `dist/` as in step 3 above.
+2. Run `cp .env.example .env` and fill in the keys. `.env` is gitignored.
+3. Run `npm run sign`.
+4. Install the signed `.xpi` from `dist/` as in step 3 above.
+
+## Publish to addons.mozilla.org (listed)
+
+With `.env` set up as above:
+
+```sh
+npm run publish
+```
+
+- This uploads the extension for public listing, using `store/amo-metadata.json` (summary, category, license).
+- It returns right after the upload; Mozilla's review can take hours or days. Check its status in the Developer Hub.
+- Add the icon (`store/kumo-block-128.png`), a description and screenshots in the Developer Hub.
+- For updates, bump `version` in `manifest.json` and run `npm run publish` again.
 
 Bump `version` in `manifest.json` before each new build you install or sign.

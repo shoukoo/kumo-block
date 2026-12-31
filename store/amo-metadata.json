@@ -1,0 +1,9 @@
+{
+  "summary": {
+    "en-US": "Block distracting sites for a set time. Pick 1 minute to 8 hours, and the sites stay locked until the countdown ends."
+  },
+  "categories": ["privacy-security"],
+  "version": {
+    "license": "MIT"
+  }
+}
