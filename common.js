@@ -8,6 +8,10 @@ function loadSettings() {
   return browser.storage.local.get(DEFAULT_SETTINGS);
 }
 
+function formatClock(epochMs) {
+  return new Date(epochMs).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
 function formatRemaining(ms) {
   const total = Math.ceil(ms / 1000);
   const h = Math.floor(total / 3600);

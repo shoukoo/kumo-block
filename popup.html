@@ -2,70 +2,65 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <link rel="stylesheet" href="theme.css">
   <style>
-    :root {
-      --bg: #1e1e2e;
-      --surface: #313244;
-      --surface-hover: #45475a;
-      --text: #cdd6f4;
-      --muted: #a6adc8;
-      --accent: #cba6f7;
-      --on-accent: #1e1e2e;
-      --danger: #f38ba8;
-    }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #eff1f5;
-        --surface: #e6e9ef;
-        --surface-hover: #ccd0da;
-        --text: #4c4f69;
-        --muted: #6c6f85;
-        --accent: #8839ef;
-        --on-accent: #eff1f5;
-        --danger: #d20f39;
-      }
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      width: 300px;
-      margin: 0;
-      padding: 16px;
-      background: var(--bg);
-      color: var(--text);
-      font: 13px/1.4 system-ui, sans-serif;
-    }
+    body { width: 300px; padding: 16px; }
 
     header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
-    header img { width: 24px; height: 24px; image-rendering: pixelated; }
+    header img { width: 24px; height: 24px; }
     header h1 { font-size: 15px; margin: 0; letter-spacing: 0.02em; }
 
-    .label {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
     fieldset { border: none; padding: 0; margin: 0; }
-    textarea {
-      width: 100%;
+
+    /* Fixed height so the popup doesn't grow as tags are added; it scrolls instead. */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 6px;
       height: 96px;
-      padding: 10px 12px;
+      padding: 8px;
+      overflow-y: auto;
       border: 1px solid transparent;
       border-radius: 10px;
       background: var(--surface);
-      color: var(--text);
-      font: 12px/1.5 ui-monospace, Menlo, monospace;
-      resize: none;
-      outline: none;
+      cursor: text;
       transition: border-color 0.15s;
     }
-    textarea:focus { border-color: var(--accent); }
-    textarea::placeholder { color: var(--muted); opacity: 0.6; }
+    .tags:focus-within { border-color: var(--accent); }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 24px;
+      padding: 0 2px 0 10px;
+      border-radius: 999px;
+      background: var(--surface-hover);
+      font: 12px ui-monospace, Menlo, monospace;
+    }
+    .tag button {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1;
+    }
+    .tag button:hover { background: var(--danger); color: var(--on-accent); }
+    #siteInput {
+      flex: 1;
+      min-width: 90px;
+      height: 24px;
+      padding: 0 4px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font: 12px ui-monospace, Menlo, monospace;
+    }
+    #siteInput::placeholder { color: var(--muted); opacity: 0.7; }
 
     #status {
       display: block;
@@ -75,6 +70,7 @@
       font-size: 11px;
       text-align: right;
     }
+    #status.error { color: var(--danger); }
 
     button {
       border: none;
@@ -112,28 +108,24 @@
     body.locked #unlocked, body:not(.locked) #locked { visibility: hidden; }
 
     #locked { display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; }
-    #locked img { width: 64px; height: 64px; image-rendering: pixelated; margin-bottom: 8px; }
-    #countdown {
-      color: var(--danger);
-      font-size: 34px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
+    #locked img { width: 64px; height: 64px; margin-bottom: 8px; }
+    #countdown { font-size: 34px; }
     #endsAt { color: var(--muted); font-size: 12px; }
   </style>
 </head>
 <body>
   <header>
-    <img src="icons/kumo.svg" alt="">
+    <img class="pixel" src="icons/kumo.svg" alt="">
     <h1>Kumo</h1>
   </header>
 
   <div class="stack">
     <div id="unlocked">
       <fieldset id="settings">
-        <label class="label" for="sites">Blocked sites</label>
-        <textarea id="sites" placeholder="x.com&#10;youtube.com" spellcheck="false"></textarea>
+        <label class="label" for="siteInput">Blocked sites</label>
+        <div class="tags" id="tags">
+          <input id="siteInput" placeholder="Add site, press Enter" spellcheck="false" autocomplete="off">
+        </div>
       </fieldset>
       <small id="status"></small>
 
@@ -152,9 +144,9 @@
     </div>
 
     <div id="locked">
-      <img src="icons/kumo.svg" alt="">
+      <img class="pixel" src="icons/kumo.svg" alt="">
       <span class="label">Locked down</span>
-      <div id="countdown"></div>
+      <div id="countdown" class="countdown"></div>
       <div id="endsAt"></div>
     </div>
   </div>

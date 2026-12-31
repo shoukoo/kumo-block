@@ -4,8 +4,10 @@ const startEl = document.getElementById("start");
 const presetEls = document.querySelectorAll("[data-min]");
 let selectedMinutes = 0;
 const settingsEl = document.getElementById("settings");
-const sitesEl = document.getElementById("sites");
+const tagsEl = document.getElementById("tags");
+const inputEl = document.getElementById("siteInput");
 const statusEl = document.getElementById("status");
+let sites = [];
 
 // --- Lockdown ---
 
@@ -17,8 +19,7 @@ async function renderLockdown() {
   document.body.classList.toggle("locked", locked);
   if (locked) {
     countdownEl.textContent = formatRemaining(remaining);
-    const time = new Date(lockdownUntil).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    endsAtEl.textContent = `until ${time}`;
+    endsAtEl.textContent = `until ${formatClock(lockdownUntil)}`;
   }
 
   // Editing the block list mid-lockdown would defeat the lockdown.
@@ -34,28 +35,60 @@ async function startLockdown(minutes) {
   renderLockdown();
 }
 
-// --- Settings ---
+// --- Site tags ---
 
 // "https://www.x.com/home" -> "x.com", so the subdomain match also covers bare x.com
 function normalizeSite(site) {
   return site.toLowerCase().replace(/^[a-z]+:\/\//, "").split("/")[0].replace(/^www\./, "");
 }
 
-async function restoreSettings() {
-  const { sites } = await loadSettings();
-  sitesEl.value = sites.join("\n");
+function showStatus(text, isError = false) {
+  statusEl.textContent = text;
+  statusEl.className = isError ? "error" : "";
+}
+
+function renderTags() {
+  tagsEl.querySelectorAll(".tag").forEach((t) => t.remove());
+  sites.forEach((site) => {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    const name = document.createElement("span");
+    name.textContent = site;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.title = `Remove ${site}`;
+    remove.addEventListener("click", () => removeSite(site));
+    tag.append(name, remove);
+    tagsEl.insertBefore(tag, inputEl);
+  });
 }
 
 // Autosave: the popup closes on any outside click, so there's no reliable moment for a Save button.
-async function saveSettings() {
+async function saveSites() {
   if (settingsEl.disabled) return;
-
-  const sites = sitesEl.value
-    .split("\n")
-    .map((l) => normalizeSite(l.trim()))
-    .filter(Boolean);
   await browser.storage.local.set({ sites });
-  statusEl.textContent = "Saved";
+  renderTags();
+  showStatus("Saved");
+}
+
+// Accepts several at once, e.g. a pasted "x.com, reddit.com".
+function addFromInput() {
+  const added = inputEl.value.split(/[\s,]+/).map(normalizeSite).filter(Boolean);
+  if (!added.length) return;
+
+  const bad = added.find((s) => !s.includes("."));
+  if (bad) return showStatus(`"${bad}" isn't a site`, true);
+
+  added.forEach((s) => sites.includes(s) || sites.push(s));
+  inputEl.value = "";
+  saveSites();
+}
+
+function removeSite(site) {
+  sites = sites.filter((s) => s !== site);
+  saveSites();
+  inputEl.focus();
 }
 
 // --- Wiring ---
@@ -69,8 +102,23 @@ presetEls.forEach((btn) => {
   });
 });
 startEl.addEventListener("click", () => startLockdown(selectedMinutes));
-settingsEl.addEventListener("input", saveSettings);
 
-restoreSettings();
+inputEl.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === ",") {
+    e.preventDefault();
+    addFromInput();
+  } else if (e.key === "Backspace" && !inputEl.value && sites.length) {
+    removeSite(sites[sites.length - 1]);
+  }
+});
+inputEl.addEventListener("blur", addFromInput);
+tagsEl.addEventListener("click", (e) => {
+  if (e.target === tagsEl) inputEl.focus();
+});
+
+loadSettings().then((settings) => {
+  sites = settings.sites;
+  renderTags();
+});
 renderLockdown();
 setInterval(renderLockdown, 1000);

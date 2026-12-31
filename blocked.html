@@ -3,27 +3,62 @@
 <head>
   <meta charset="utf-8">
   <title>Blocked by Kumo</title>
+  <link rel="icon" href="icons/kumo.svg">
+  <link rel="stylesheet" href="theme.css">
   <style>
     body {
-      font-family: system-ui, sans-serif;
       display: grid;
       place-items: center;
-      height: 100vh;
-      margin: 0;
-      background: #1e1e2e;
-      color: #cdd6f4;
+      min-height: 100vh;
+      padding: 24px;
+      /* Soft glow behind the card. */
+      background:
+        radial-gradient(600px circle at 50% 35%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+        var(--bg);
     }
-    main { text-align: center; }
-    #site { color: #f38ba8; word-break: break-all; }
-    #countdown { font-size: 2.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    main {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      width: min(420px, 100%);
+      padding: 40px 32px 32px;
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: 0 20px 60px rgb(0 0 0 / 0.25);
+      text-align: center;
+    }
+    .spider { width: 96px; height: 96px; margin-bottom: 8px; animation: dangle 3s ease-in-out infinite; }
+    @keyframes dangle {
+      50% { transform: translateY(6px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spider { animation: none; }
+    }
+    h1 { margin: 0; font-size: 20px; }
+    #site {
+      max-width: 100%;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface-hover);
+      color: var(--danger);
+      font: 13px ui-monospace, Menlo, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #countdown { margin-top: 16px; font-size: 56px; line-height: 1; }
+    #endsAt { color: var(--muted); }
+    footer { margin-top: 16px; color: var(--muted); font-size: 12px; }
   </style>
 </head>
 <body>
   <main>
-    <h1>🕷️ Blocked by Kumo</h1>
-    <p id="site"></p>
-    <p>Get back to work. Unlocks in</p>
-    <p id="countdown"></p>
+    <img class="pixel spider" src="icons/kumo.svg" alt="">
+    <h1>This site is on lockdown</h1>
+    <div id="site"></div>
+    <div id="countdown" class="countdown"></div>
+    <div id="endsAt"></div>
+    <footer>Get back to work. You'll be sent back here when it ends.</footer>
   </main>
   <script src="common.js"></script>
   <script src="blocked.js"></script>
