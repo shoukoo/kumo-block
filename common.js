@@ -7,3 +7,11 @@ const DEFAULT_SETTINGS = {
 function loadSettings() {
   return browser.storage.local.get(DEFAULT_SETTINGS);
 }
+
+function formatRemaining(ms) {
+  const total = Math.ceil(ms / 1000);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  return h ? `${h}h ${m}m` : `${m}m ${String(s).padStart(2, "0")}s`;
+}
