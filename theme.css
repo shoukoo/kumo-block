@@ -1,24 +1,30 @@
-/* Palette: #ED6663 coral, #B52B65 raspberry, #59405C plum, #3C2C3E dark plum */
+/* Palette: #2F2519 dark brown, #4A3F35 brown, #FA7D09 orange, #FF4301 red-orange */
 :root {
-  --bg: #3c2c3e;
-  --surface: #59405c;
-  --surface-hover: #6e5171;
-  --text: #f7eef3;
-  --muted: #cdb6c9;
-  --accent: #b52b65;
+  --bg: #2f2519;
+  --surface: #4a3f35;
+  --surface-hover: #5d5146;
+  --text: #f7ede2;
+  --muted: #c4b5a5;
+  --accent: #ff4301;
   --on-accent: #ffffff;
-  --danger: #ed6663;
+  --select: #fa7d09;
+  --on-select: #2f2519;
+  --success: #fa7d09;
+  --danger: #ff4301;
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #fbf4f5;
-    --surface: #f1e2e7;
-    --surface-hover: #e5ccd6;
-    --text: #3c2c3e;
-    --muted: #59405c;
-    --accent: #b52b65;
+    --bg: #fbf6f0;
+    --surface: #f0e6da;
+    --surface-hover: #e5d6c4;
+    --text: #2f2519;
+    --muted: #4a3f35;
+    --accent: #ff4301;
     --on-accent: #ffffff;
-    --danger: #b52b65;
+    --select: #fa7d09;
+    --on-select: #2f2519;
+    --success: #b85a00;
+    --danger: #e03a00;
   }
 }
 
