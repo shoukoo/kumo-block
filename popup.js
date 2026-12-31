@@ -1,4 +1,5 @@
 const countdownEl = document.getElementById("countdown");
+const endsAtEl = document.getElementById("endsAt");
 const startEl = document.getElementById("start");
 const presetEls = document.querySelectorAll("[data-min]");
 let selectedMinutes = 0;
@@ -14,7 +15,11 @@ async function renderLockdown() {
   const locked = remaining > 0;
 
   document.body.classList.toggle("locked", locked);
-  if (locked) countdownEl.textContent = formatRemaining(remaining);
+  if (locked) {
+    countdownEl.textContent = formatRemaining(remaining);
+    const time = new Date(lockdownUntil).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    endsAtEl.textContent = `until ${time}`;
+  }
 
   // Editing the block list mid-lockdown would defeat the lockdown.
   settingsEl.disabled = locked;
@@ -50,7 +55,7 @@ async function saveSettings() {
     .map((l) => normalizeSite(l.trim()))
     .filter(Boolean);
   await browser.storage.local.set({ sites });
-  statusEl.textContent = "Saved ✓";
+  statusEl.textContent = "Saved";
 }
 
 // --- Wiring ---
@@ -60,6 +65,7 @@ presetEls.forEach((btn) => {
     selectedMinutes = Number(btn.dataset.min);
     presetEls.forEach((b) => b.classList.toggle("selected", b === btn));
     startEl.disabled = false;
+    startEl.textContent = `Lock down for ${btn.textContent}`;
   });
 });
 startEl.addEventListener("click", () => startLockdown(selectedMinutes));
