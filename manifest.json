@@ -3,18 +3,30 @@
   "name": "Kumo",
   "version": "0.1.0",
   "description": "Block distracting sites for a period of time.",
+  "icons": {
+    "48": "icons/kumo.svg",
+    "96": "icons/kumo.svg"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "kumo@local",
       "strict_min_version": "115.0"
     }
   },
-  "permissions": ["tabs", "storage"],
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms"
+  ],
   "background": {
-    "scripts": ["common.js", "background.js"]
+    "scripts": [
+      "common.js",
+      "background.js"
+    ]
   },
   "action": {
     "default_title": "Kumo",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": "icons/kumo.svg"
   }
 }
