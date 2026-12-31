@@ -1,11 +1,11 @@
 {
-  "name": "kumo",
+  "name": "kumo-block",
   "version": "0.1.0",
   "private": true,
   "description": "Firefox/Zen extension that blocks distracting sites during a lockdown.",
   "scripts": {
     "lint": "web-ext lint",
-    "build": "web-ext build --overwrite-dest --filename kumo-{version}.xpi",
+    "build": "web-ext build --overwrite-dest --filename kumo-block-{version}.xpi",
     "sign": "web-ext sign --channel=unlisted"
   },
   "webExt": {

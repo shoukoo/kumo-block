@@ -1,6 +1,6 @@
-# Kumo 🕷️
+# Kumo Block 🕷️
 
-蜘蛛 (kumo) is Japanese for spider. Kumo is a Firefox/Zen extension that blocks distracting sites for a chosen time ("lockdown").
+蜘蛛 (kumo) is Japanese for spider. Kumo Block is a Firefox/Zen extension that blocks distracting sites for a chosen time ("lockdown").
 
 ## Develop
 
@@ -11,7 +11,7 @@
 ```sh
 npm install
 npm run lint    # check the manifest and code
-npm run build   # creates dist/kumo-<version>.xpi
+npm run build   # creates dist/kumo-block-<version>.xpi
 ```
 
 ## Install permanently
@@ -22,9 +22,9 @@ Zen allows unsigned add-ons once signature checks are off.
 
 1. Go to `about:config` and set `xpinstall.signatures.required` to `false`.
 2. Run `npm run build`.
-3. Go to `about:addons`, click ⚙, then **Install Add-on From File…**, and pick `dist/kumo-<version>.xpi`.
+3. Go to `about:addons`, click ⚙, then **Install Add-on From File…**, and pick `dist/kumo-block-<version>.xpi`.
 
-This turns signature checks off for **all** add-ons, not only Kumo.
+This turns signature checks off for **all** add-ons, not only Kumo Block.
 
 ### Firefox or Zen: signed (unlisted on AMO)
 

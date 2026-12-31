@@ -1,15 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "Kumo",
+  "name": "Kumo Block",
   "version": "0.1.0",
   "description": "Block distracting sites for a period of time.",
   "icons": {
-    "48": "icons/kumo.svg",
-    "96": "icons/kumo.svg"
+    "48": "icons/kumo-block.svg",
+    "96": "icons/kumo-block.svg"
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "kumo@shoukoo",
+      "id": "kumo-block@shoukoo",
       "strict_min_version": "115.0",
       "data_collection_permissions": {
         "required": [
@@ -30,8 +30,8 @@
     ]
   },
   "action": {
-    "default_title": "Kumo",
+    "default_title": "Kumo Block",
     "default_popup": "popup.html",
-    "default_icon": "icons/kumo.svg"
+    "default_icon": "icons/kumo-block.svg"
   }
 }
