@@ -1,23 +1,24 @@
+/* Palette: #ED6663 coral, #B52B65 raspberry, #59405C plum, #3C2C3E dark plum */
 :root {
-  --bg: #1e1e2e;
-  --surface: #313244;
-  --surface-hover: #45475a;
-  --text: #cdd6f4;
-  --muted: #a6adc8;
-  --accent: #cba6f7;
-  --on-accent: #1e1e2e;
-  --danger: #f38ba8;
+  --bg: #3c2c3e;
+  --surface: #59405c;
+  --surface-hover: #6e5171;
+  --text: #f7eef3;
+  --muted: #cdb6c9;
+  --accent: #b52b65;
+  --on-accent: #ffffff;
+  --danger: #ed6663;
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #eff1f5;
-    --surface: #e6e9ef;
-    --surface-hover: #ccd0da;
-    --text: #4c4f69;
-    --muted: #6c6f85;
-    --accent: #8839ef;
-    --on-accent: #eff1f5;
-    --danger: #d20f39;
+    --bg: #fbf4f5;
+    --surface: #f1e2e7;
+    --surface-hover: #e5ccd6;
+    --text: #3c2c3e;
+    --muted: #59405c;
+    --accent: #b52b65;
+    --on-accent: #ffffff;
+    --danger: #b52b65;
   }
 }
 

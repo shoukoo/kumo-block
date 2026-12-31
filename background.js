@@ -46,7 +46,7 @@ async function updateBadge() {
   browser.alarms.create("end", { when: lockdownUntil });
 }
 
-browser.action.setBadgeBackgroundColor({ color: "#f38ba8" });
+browser.action.setBadgeBackgroundColor({ color: "#b52b65" });
 browser.alarms.onAlarm.addListener(updateBadge);
 
 // --- Startup and lockdown changes ---
