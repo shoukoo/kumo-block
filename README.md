@@ -2,6 +2,23 @@
 
 蜘蛛 (kumo) is Japanese for spider. Kumo Block is a Firefox/Zen extension that blocks distracting sites for a chosen time ("lockdown").
 
+![Pick sites and a duration](store/screenshots/1-pick-sites.png)
+
+| Locked down | Blocked page |
+|---|---|
+| ![The popup during a lockdown](store/screenshots/2-locked.png) | ![The page shown instead of a blocked site](store/screenshots/3-blocked-page.png) |
+
+## Features
+
+- **Block list as tags:** type a site and press Enter, or paste several at once.
+- **Lockdown presets:** 1m, 15m, 30m, 1h, 2h, 3h, 5h or 8h.
+- **No way out mid-lockdown:** the presets and block list are hidden until the countdown ends.
+- **Already-open tabs** on a blocked site are redirected as soon as a lockdown starts.
+- **Back to the site:** when the lockdown ends, the blocked page sends you back to where you were.
+- **Toolbar badge** showing the time left, e.g. `14m`.
+- **Light and dark** themes that follow your system setting.
+- **No data collection:** everything stays in the browser's local storage.
+
 ## Develop
 
 1. Open `about:debugging#/runtime/this-firefox`.
