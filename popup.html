@@ -18,7 +18,8 @@
       flex-wrap: wrap;
       align-content: flex-start;
       gap: 6px;
-      height: 96px;
+      /* Exactly 3 rows of tags: 3x24 + 2x6 gaps + 2x8 padding + 2x1 border. */
+      height: 102px;
       padding: 8px;
       overflow-y: auto;
       border: 1px solid transparent;
@@ -124,7 +125,7 @@
       <fieldset id="settings">
         <label class="label" for="siteInput">Blocked sites</label>
         <div class="tags" id="tags">
-          <input id="siteInput" placeholder="Add site, press Enter" spellcheck="false" autocomplete="off">
+          <input id="siteInput" placeholder="Add a site…" spellcheck="false" autocomplete="off">
         </div>
       </fieldset>
       <small id="status"></small>
